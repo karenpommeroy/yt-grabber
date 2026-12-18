@@ -32,7 +32,7 @@ export const getYtdplRequestParams = (track: TrackInfo, album: AlbumInfo, trackC
     ];
 
     if (appOptions.useProofOfOriginToken) {
-        commonParams.push("--plugin-dirs", path.join(path.dirname(getBinPath()), "yt-dlp-plugins"));
+        commonParams.push("--plugin-dirs", path.join(getBinPath(), "yt-dlp-plugins"));
     }
     
     if (appOptions.useYtDlpSleep) {

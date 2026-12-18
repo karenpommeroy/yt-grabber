@@ -349,7 +349,7 @@ export const HomeView: React.FC = () => {
                     if (!isEmpty(urlsWithResolvePlaylistError)) {
                         correctUrlsWithResolvePlaylistError(urlsWithResolvePlaylistError);
                     }
-                        
+                    
                     return result;
                 });
             setQueue((prev) => [...prev, QueueKeys.LoadSingle]);
