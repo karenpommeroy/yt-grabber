@@ -3,14 +3,14 @@ import * as React from "react";
 import * as ReactDOM from "react-dom/client";
 
 import {Bootstrap} from "./bootstrap";
-import {getProcessArgs} from "./common/Helpers";
+import {getProcessArgs, isDev} from "./common/Helpers";
 import {createLogger} from "./common/Logger";
 import schema from "./common/Store";
 
 const args = getProcessArgs();
 
 global.logger = createLogger({
-    level: args["debug"] ? "debug" : "warn",
+    level: args["debug"] || isDev() ? "debug" : "warn",
     logFile: true,
     logFilePath: "application.log",
 });

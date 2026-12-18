@@ -4,6 +4,7 @@ import {Browser, LaunchOptions, Page, TimeoutError} from "puppeteer-core";
 import puppeteer from "puppeteer-extra";
 import StealthPlugin from "puppeteer-extra-plugin-stealth";
 
+import {isDev} from "../common/Helpers";
 import {createLogger} from "../common/Logger";
 import {GetYoutubeParams, GetYoutubeResult} from "../common/Messaging";
 import puppeteerOptions, {UserAgent} from "../common/PuppeteerOptions";
@@ -19,7 +20,7 @@ let browser: Browser;
 let reporter: IReporter<GetYoutubeResult>;
 
 const logger = createLogger({
-    level: "debug",
+    level: isDev() ? "debug" : "warn",
     logFile: true,
     logFilePath: "browser.log",
     meta: {component: "YoutubeTracks"},
