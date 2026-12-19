@@ -48,6 +48,7 @@ export interface IStore {
     application: ApplicationOptions;
 }
 
+
 export const StoreSchema: Schema<IStore> = {
     options: {
         type: "object",

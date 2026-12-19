@@ -52,7 +52,7 @@ export const PlaylistTabs: React.FC<PlaylistTabsProps> = (props: PlaylistTabsPro
     useEffect(() => {
         if (state.loading) return;
 
-        const tabsOrder = global.store.get<string, [TabsOrderKey & keyof AlbumInfo, SortOrder]>("application.tabsOrder");
+        const tabsOrder = global.store.get<string, [keyof TabsOrderKey & keyof AlbumInfo, SortOrder]>("application.tabsOrder");
         const orderedPlaylists = tabsOrder[0] === TabsOrderKey.Default ? playlists : orderBy(playlists, [(p) => p.album[tabsOrder[0]]], [tabsOrder[1]]);
         const orderedTracks = flatMap(orderedPlaylists, (n) => n.tracks);
         

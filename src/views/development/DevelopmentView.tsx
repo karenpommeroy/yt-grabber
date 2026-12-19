@@ -1,11 +1,10 @@
-import {LaunchOptions} from "puppeteer-core";
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useDebounceValue} from "usehooks-ts";
 
 import {Box, Button, Divider, FormControlLabel, Grid, Stack, Switch} from "@mui/material";
 
-import {ApplicationOptions} from "../../common/Store";
+import {ApplicationOptions, IStore} from "../../common/Store";
 import NumberField from "../../components/numberField/NumberField";
 import {useAppContext} from "../../react/contexts/AppContext";
 import Styles from "./DevelopmentView.styl";
@@ -14,7 +13,7 @@ export const DevelopmentView: React.FC = () => {
     const {actions} = useAppContext();
     const {t} = useTranslation();
     const [options, setOptions] = useState<ApplicationOptions>(global.store.get("application"));
-    const [puppeteerOptions, setPuppeteerOptions] = useState<LaunchOptions>(global.store.get("options"));
+    const [puppeteerOptions, setPuppeteerOptions] = useState<IStore["options"]>(global.store.get("options"));
     const [debouncedOptions] = useDebounceValue(options, 500, {leading: true});
     const [debouncedPuppeteerOptions] = useDebounceValue(puppeteerOptions, 500, {leading: true});
 
